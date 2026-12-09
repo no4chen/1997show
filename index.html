@@ -3,14 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的 PDF 文件</title>
+  <title>PDF 線上預覽</title>
   <style>
-    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
-    iframe { width: 100%; height: 100%; border: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    iframe, object {
+      width: 100%;
+      height: 100vh;
+      border: none;
+    }
   </style>
 </head>
 <body>
-  <!-- 請將下方的 file.pdf 換成你實際上傳的 PDF 檔名 -->
-  <iframe src="https://no4chen.github.io/1997show/document.pdf"></iframe>
+  <object data="./document.pdf" type="application/pdf">
+    <p>你的瀏覽器不支援直接預覽 PDF，請<a href="./document.pdf">點此下載檔案</a>。</p>
+  </object>
 </body>
 </html>
+
+
+
+
+
