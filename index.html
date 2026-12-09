@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文件預覽</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+    iframe { width: 100%; height: 100%; border: none; }
+  </style>
+</head>
+<body>
+  <!-- 將下方的 document.pdf 換成你的實際檔名 -->
+  <iframe id="viewer"></iframe>
+  <script>
+    const pdfUrl = new URL('document.pdf', window.location.href).href;
+    document.getElementById('viewer').src = 
+      `https://github.io{encodeURIComponent(pdfUrl)}`;
+  </script>
+</body>
+</html>
