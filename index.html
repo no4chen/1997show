@@ -1,36 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PDF 線上瀏覽</title>
+  <title>文件預覽</title>
   <style>
     body, html {
       margin: 0;
       padding: 0;
       height: 100%;
-      font-family: sans-serif;
+      overflow: hidden;
     }
-    .pdf-container {
+    iframe {
       width: 100%;
-      height: 100vh;
-    }
-    .fallback {
-      padding: 2rem;
-      text-align: center;
+      height: 100%;
+      border: none;
     }
   </style>
 </head>
 <body>
-
-  <!-- 使用相對路徑直接讀取同目錄下的 PDF -->
-  <object class="pdf-container" data="document.pdf" type="application/pdf">
-    <!-- 若手機瀏覽器不支援內嵌 PDF，會顯示以下備援畫面 -->
-    <div class="fallback">
-      <p>您的瀏覽器不支援直接內嵌顯示 PDF。</p>
-      <a href="document.pdf" target="_blank">點此開啟或下載 PDF 檔案</a>
-    </div>
-  </object>
-
+  <iframe src="document.pdf" title="PDF 文件">
+    <p>您的瀏覽器不支援直接預覽 PDF，請<a href="document.pdf">點此下載檔案</a>。</p>
+  </iframe>
 </body>
 </html>
